@@ -369,10 +369,9 @@ svg { flex: none; }
 /* ================= Home (phase 2) ================= */
 .home-switch { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 20px; }
 .loc { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-2); margin-top: 2px; }
-.rooms-strip { display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+/* Hàng phòng nằm gọn trong lề 16px hai bên (không tràn ra mép màn hình) */
+.rooms-strip { display: flex; gap: 10px; overflow-x: auto; margin: 0; padding: 2px 0 6px; scrollbar-width: none; border-radius: 16px; }
 .rooms-strip::-webkit-scrollbar { display: none; }
-.rooms-strip { padding-right: 0; }
-.rooms-strip::after { content: ""; flex: 0 0 6px; } /* 10px gap + 6px = lề phải 16px như lề trái */
 .room-mini {
   flex: none; width: 128px; background: var(--surface); border-radius: 14px; overflow: hidden;
   box-shadow: var(--shadow-card); text-align: left;
