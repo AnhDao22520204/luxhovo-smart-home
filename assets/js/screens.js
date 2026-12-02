@@ -276,11 +276,11 @@ const SCREENS = {
         <h2 style="font-size:21px;margin:0 0 6px">Thêm thiết bị mới</h2><p class="t-body" style="color:var(--text-3);margin:0">Chọn cách bạn muốn kết nối thiết bị</p></div>
         <h3 class="h-section" style="font-size:15px;margin:6px 0 12px">Thiết bị LUX HOVO</h3>
         <div class="stack">
-          <button class="list-item" style="background:#0a0a0a;color:#fff" data-go="qrScan">${icon('scan', 22)}<div class="grow"><div class="list-item__title">Quét mã QR</div><div class="list-item__sub" style="color:#bdbdbd">Sử dụng camera để quét mã thiết bị</div></div>${icon('chevR', 18)}</button>
-          <button class="list-item" data-go="serial"><span class="red">${icon('keypad', 22)}</span><div class="grow"><div class="list-item__title">Thiết lập thủ công</div><div class="list-item__sub">Nhập số serial</div></div><span class="chev">${icon('chevR', 18)}</span></button>
+          <button class="list-item list-item--opt" data-go="qrScan"><span class="red">${icon('scan', 22)}</span><div class="grow"><div class="list-item__title">Quét mã QR</div><div class="list-item__sub">Sử dụng camera để quét mã thiết bị</div></div><span class="chev">${icon('chevR', 18)}</span></button>
+          <button class="list-item list-item--opt" data-go="serial"><span class="red">${icon('keypad', 22)}</span><div class="grow"><div class="list-item__title">Thiết lập thủ công</div><div class="list-item__sub">Nhập số serial</div></div><span class="chev">${icon('chevR', 18)}</span></button>
         </div>
         <h3 class="h-section" style="font-size:15px;margin:24px 0 12px">Thiết bị khác</h3>
-        <button class="list-item" data-go="otherDevice"><span>${icon('robot', 22)}</span><div class="grow"><div class="list-item__title">Thêm thủ công</div><div class="list-item__sub">Lưu thông tin & bảo hành thiết bị ngoài hệ sinh thái</div></div><span class="chev">${icon('chevR', 18)}</span></button>
+        <button class="list-item list-item--opt" data-go="otherDevice"><span>${icon('robot', 22)}</span><div class="grow"><div class="list-item__title">Thêm thủ công</div><div class="list-item__sub">Lưu thông tin & bảo hành thiết bị ngoài hệ sinh thái</div></div><span class="chev">${icon('chevR', 18)}</span></button>
       </div>`
     })
   },
