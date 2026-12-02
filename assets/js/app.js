@@ -116,7 +116,7 @@ function toast(text, kind = 'ok') {
 /* ============ Render ============ */
 function statusBar(light) {
   return `<div class="statusbar" style="${light ? 'color:#fff' : ''}"><span>9:41</span><span class="island"></span>
-    <span class="statusbar__icons">${icon('signal', 17)}${icon('wifi', 16, 'stroke-width="2.4"')}${icon('battery', 24, 'stroke-width="1.4"')}</span></div>`;
+    <span class="statusbar__icons">${icon('signal', 17)}${icon('wifi', 16)}${icon('battery', 24)}</span></div>`;
 }
 function render(newScreen = false) {
   const scr = SCREENS[APP.screen]; const v = variantOf(APP.screen);
@@ -245,7 +245,7 @@ const SUBMIT = {
 };
 
 function successSheet(title, text, btn = 'Đăng nhập', act = 'toLogin') {
-  return `<div class="sheet" style="padding:30px 24px 40px;text-align:center"><div style="width:70px;height:70px;border-radius:50%;border:2.5px solid var(--text);display:grid;place-items:center;margin:0 auto 16px">${icon('check', 34, 'stroke-width="2.2"')}</div>
+  return `<div class="sheet" style="padding:30px 24px 40px;text-align:center"><div style="width:70px;height:70px;border-radius:50%;border:2.5px solid var(--text);display:grid;place-items:center;margin:0 auto 16px">${icon('check', 34)}</div>
     <h2 style="margin:0 0 8px;font-size:22px">${title}</h2><p class="t-body" style="color:var(--text-2);margin:0 0 24px">${text}</p><button class="btn" data-act="${act}">${btn}</button></div>`;
 }
 
@@ -456,7 +456,7 @@ function roomStep(n) {
     foot = `<button class="btn" data-act="roomStep" data-arg="2">Tiếp tục</button>`;
   } else if (n === 2) {
     if (!APP.form.rName) { APP.form.rName = 'Phòng mới'; }
-    body = `${head('Chọn ảnh')}<div class="pick-grid">${Object.keys(ROOM_ART).map((k) => `<button class="${APP.ui.rKind === k ? 'is-active' : ''}" data-act="pickRoomImg" data-arg="${k}">${roomArt(k, 84)}${APP.ui.rKind === k ? `<span class="tick">${icon('check', 14, 'stroke-width="3"')}</span>` : ''}</button>`).join('')}</div>`;
+    body = `${head('Chọn ảnh')}<div class="pick-grid">${Object.keys(ROOM_ART).map((k) => `<button class="${APP.ui.rKind === k ? 'is-active' : ''}" data-act="pickRoomImg" data-arg="${k}">${roomArt(k, 84)}${APP.ui.rKind === k ? `<span class="tick">${icon('check', 14)}</span>` : ''}</button>`).join('')}</div>`;
     foot = `<button class="btn" data-act="roomStep" data-arg="3">Tiếp tục</button><button class="text-btn" style="width:100%;margin-top:10px" data-act="roomStep" data-arg="1">Trở lại</button>`;
   } else {
     body = `${head('Thêm thiết bị vào phòng')}<div class="dev-pick">${homeDevices().map((d) => `<button data-act="pickRoomDev" data-arg="${d.id}"><div class="row">${icon(DEVICE_META[d.type].icon, 20)}<span class="radio radio--red ${APP.ui.rDevs.includes(d.id) ? 'is-on' : ''}"></span></div>${esc(d.name)}-${d.serial.slice(-4)}</button>`).join('')}</div>`;

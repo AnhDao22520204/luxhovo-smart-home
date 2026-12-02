@@ -103,7 +103,7 @@ const SCREENS = {
       return {
         auth: true,
         html: `<div class="view">${navbar('')}
-        <div class="scroll"><div class="badge-ico">${icon('checkCircle', 46, 'stroke-width="1.4"')}</div>
+        <div class="scroll"><div class="badge-ico">${icon('checkCircle', 46)}</div>
         <div class="auth__card" style="margin:0">
           <h1 class="auth__title" style="font-size:22px">Mã xác minh</h1>
           <p class="auth__sub" style="margin-top:-4px">Chúng tôi đã gửi mã xác thực 6 số đến email của bạn</p>
@@ -122,7 +122,7 @@ const SCREENS = {
     onState: (i) => { APP.errors = i === 1 ? { email: 'Email không hợp lệ' } : {}; if (i === 1) APP.form.email = 'usergmail.com'; },
     render: () => ({
       auth: true,
-      html: `<div class="view">${navbar('')}<div class="scroll"><div class="badge-ico">${icon('lock', 44, 'stroke-width="1.4"')}</div>
+      html: `<div class="view">${navbar('')}<div class="scroll"><div class="badge-ico">${icon('lock', 44)}</div>
         <form class="auth__card" style="margin:0" data-submit="forgot" novalidate>
           <h1 class="auth__title" style="font-size:22px">Quên mật khẩu</h1>
           <p class="auth__sub" style="margin-top:-4px">Đừng lo lắng! Hãy nhập email liên kết với tài khoản của bạn để đặt lại mật khẩu.</p>
@@ -138,7 +138,7 @@ const SCREENS = {
     onState: (i) => { APP.errors = i === 1 ? { password: 'Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường và số', confirm: 'Mật khẩu không trùng khớp. Vui lòng thử lại' } : {}; },
     render: () => ({
       auth: true,
-      html: `<div class="view">${navbar('')}<div class="scroll"><div class="badge-ico">${icon('lock', 44, 'stroke-width="1.4"')}</div>
+      html: `<div class="view">${navbar('')}<div class="scroll"><div class="badge-ico">${icon('lock', 44)}</div>
         <form class="auth__card" style="margin:0" data-submit="resetPw" novalidate>
           <h1 class="auth__title" style="font-size:22px">Đặt mật khẩu mới</h1>
           <p class="auth__sub" style="margin-top:-4px">Tạo mật khẩu mạnh để bảo vệ tài khoản của bạn.</p>
@@ -163,7 +163,7 @@ const SCREENS = {
         html: `<div class="topbar" style="padding-bottom:6px"><span class="brand-logo">LUX HOVO</span>${topActions()}</div>
         <div class="scroll">
           <div style="position:relative">
-            <button class="home-switch" data-act="homeMenu">${esc(h.name)} ${icon('chevD', 18, 'stroke-width="2.6"')}</button>
+            <button class="home-switch" data-act="homeMenu">${esc(h.name)} ${icon('chevD', 18)}</button>
             <div class="loc">${icon('pin', 14)} ${esc(h.addr)}</div>
             ${APP.ui.homeMenu ? `<div class="dropdown" style="top:30px;left:0">
               ${APP.homes.map((x, i) => `<button class="${i === APP.homeIdx ? 'is-current' : ''}" data-act="switchHome" data-arg="${i}"><span class="grow">${esc(x.name)}</span>${i === APP.homeIdx ? icon('checkCircle', 16) : ''}</button>`).join('')}
@@ -174,7 +174,7 @@ const SCREENS = {
             <div class="row row--between" style="position:relative;z-index:1"><button style="color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:2px" data-go="energy">Điện năng tiêu thụ ${icon('chevR', 16)}</button><span style="font-size:12px;color:#bdbdbd">${today()}</span></div>
             <div class="row" style="margin-top:14px;gap:28px;position:relative;z-index:1">
               <div class="energy-hero__stat"><span class="hero-ico">${icon('bolt', 16)}</span><div><div class="energy-hero__val">${empty ? 0 : 48} kWh</div><div class="energy-hero__lbl">Tháng này</div></div></div>
-              <div class="energy-hero__stat"><span class="hero-ico">${icon('dollar', 16, 'stroke-width="2.4"')}</span><div><div class="energy-hero__val">${empty ? '0đ' : '130.000đ'}</div><div class="energy-hero__lbl">Chi phí ước tính</div></div></div>
+              <div class="energy-hero__stat"><span class="hero-ico">${icon('dollar', 16)}</span><div><div class="energy-hero__val">${empty ? '0đ' : '130.000đ'}</div><div class="energy-hero__lbl">Chi phí ước tính</div></div></div>
             </div>
           </div>
           <div class="section-head"><h2 class="h-section">Quản lý phòng</h2><button data-go="rooms" aria-label="Quản lý phòng">${icon('menu', 20)}</button></div>
@@ -272,7 +272,7 @@ const SCREENS = {
     title: 'Chọn cách thêm thiết bị', group: 3,
     render: () => ({
       html: `${navbar('Thêm thiết bị')}<div class="scroll">
-        <div class="center" style="padding:18px 0 22px"><div class="add-blob" style="width:76px;height:76px;margin-bottom:16px">${icon('plus', 34, 'stroke-width="2.4"')}</div>
+        <div class="center" style="padding:18px 0 22px"><div class="add-blob" style="width:76px;height:76px;margin-bottom:16px">${icon('plus', 34)}</div>
         <h2 style="font-size:21px;margin:0 0 6px">Thêm thiết bị mới</h2><p class="t-body" style="color:var(--text-3);margin:0">Chọn cách bạn muốn kết nối thiết bị</p></div>
         <h3 class="h-section" style="font-size:15px;margin:6px 0 12px">Thiết bị LUX HOVO</h3>
         <div class="stack">
@@ -290,7 +290,7 @@ const SCREENS = {
     demos: [['Quét hợp lệ', 'scanOk'], ['QR không hợp lệ', 'scanBad'], ['Thiết bị đã có chủ', 'scanOwned']],
     render: (p, v) => ({
       html: `${navbar('Quét mã QR')}<div class="scroll">${v === 1 ? `
-        <div class="center" style="padding-top:110px"><div style="color:var(--text-3)">${icon('cameraOff', 46, 'stroke-width="1.4"')}</div>
+        <div class="center" style="padding-top:110px"><div style="color:var(--text-3)">${icon('cameraOff', 46)}</div>
         <h2 style="font-size:18px;margin:18px 0 10px">Lỗi Truy Cập</h2>
         <p class="t-body" style="color:var(--text-3);margin:0 10px 26px">Không thể truy cập camera. Vui lòng kiểm tra quyền ứng dụng trong cài đặt hoặc nhập serial thủ công.</p>
         <button class="btn" data-go="serial">Nhập serial thủ công</button><button class="btn btn--ghost" style="margin-top:10px" data-act="toast" data-arg="Đã mở Cài đặt (mô phỏng)">Đi tới Cài đặt</button></div>` : `
@@ -333,7 +333,7 @@ const SCREENS = {
     title: 'Thêm thiết bị thành công', group: 3, states: ['Thành công', 'Lỗi khi lưu'],
     render: (p, v) => ({
       html: `${navbar('', { back: false })}<div class="scroll">
-        <div class="center" style="padding:20px 0 26px"><div style="width:78px;height:78px;border-radius:50%;border:3px solid var(--lh-red);color:var(--lh-red);display:grid;place-items:center;margin:0 auto 18px">${icon('check', 38, 'stroke-width="2.6"')}</div>
+        <div class="center" style="padding:20px 0 26px"><div style="width:78px;height:78px;border-radius:50%;border:3px solid var(--lh-red);color:var(--lh-red);display:grid;place-items:center;margin:0 auto 18px">${icon('check', 38)}</div>
         <h2 style="font-size:20px;margin:0 0 8px">Thêm thiết bị thành công!</h2><p class="t-body" style="color:var(--text-2);margin:0">Thiết bị của bạn đã được kết nối và sẵn sàng sử dụng.</p></div>
         <div class="card card--pad stack"><div class="row"><span class="dev-icon dev-icon--lg"><img src="assets/img/washer.png" alt="" style="height:48px;mix-blend-mode:multiply"></span><div><div class="t-cap">Loại thiết bị</div><b>Máy giặt</b></div></div>
         ${field({ label: 'Tên thiết bị', name: 'newName', value: APP.form.newName ?? 'Máy giặt phòng giặt' })}</div></div>
@@ -346,7 +346,7 @@ const SCREENS = {
     demos: [['Gửi thành công', 'reqOk'], ['Lỗi kết nối', 'reqErr']],
     render: () => ({
       html: `${navbar('Yêu cầu quyền truy cập')}<div class="scroll center">
-        <div style="width:120px;height:120px;border-radius:50%;background:var(--lh-red-soft);border:4px solid var(--lh-red-tint);color:var(--lh-red);display:grid;place-items:center;margin:26px auto 22px">${icon('lockUser', 46, 'stroke-width="1.6"')}</div>
+        <div style="width:120px;height:120px;border-radius:50%;background:var(--lh-red-soft);border:4px solid var(--lh-red-tint);color:var(--lh-red);display:grid;place-items:center;margin:26px auto 22px">${icon('lockUser', 46)}</div>
         <h2 style="font-size:18px;margin:0 0 10px">Thiết bị đã có chủ sở hữu</h2>
         <p class="t-body" style="color:var(--text-2);margin:0 20px 24px">Vui lòng yêu cầu quyền truy cập để điều khiển thiết bị này.</p>
         <div class="list-item" style="text-align:left"><span class="dev-icon dev-icon--lg" style="border-radius:12px"><img src="assets/img/washer.png" alt="" style="height:46px;mix-blend-mode:multiply"></span>
@@ -403,14 +403,14 @@ const SCREENS = {
     render: (p) => {
       const d = getDev(p.id); const tab = APP.ui.ctab || 'control';
       const label = d.status === 'on' ? ['ONLINE', 'var(--success)'] : d.status === 'off' ? ['OFFLINE', 'var(--g45)'] : ['DISCONNECT', 'var(--g45)'];
-      const product = `<div class="product">${d.type === 'washer' ? '<img src="assets/img/washer.png" alt="Máy giặt Luxhovo">' : `<span style="color:var(--text-3)">${icon(DEVICE_META[d.type].icon, 110, 'stroke-width="1"')}</span>`}
+      const product = `<div class="product">${d.type === 'washer' ? '<img src="assets/img/washer.png" alt="Máy giặt Luxhovo">' : `<span style="color:var(--text-3)">${icon(DEVICE_META[d.type].icon, 110)}</span>`}
         <span class="tag chip-status" style="color:${label[1]}">● ${label[0]}</span></div>
         <div class="center" style="margin-top:16px"><div style="font-size:20px;font-weight:700">LUX HOVO ${esc(d.name)}</div>
         <div class="t-cap" style="margin-top:4px;line-height:1.5">Model: ${d.model}<br>S/N: ${d.serial}</div></div>`;
       let body = '';
       if (tab === 'control') {
         body = `${product}<div class="power-wrap" style="padding-top:6px">
-          <button class="power ${d.status === 'on' ? 'is-on' : 'is-off'}" style="width:110px;height:110px;margin-top:22px" ${d.status === 'dis' || APP.ui.sending ? 'disabled' : ''} data-act="power" data-arg="${d.id}" aria-label="Bật/tắt">${icon('power', 44, 'stroke-width="2.6"')}</button>
+          <button class="power ${d.status === 'on' ? 'is-on' : 'is-off'}" style="width:110px;height:110px;margin-top:22px" ${d.status === 'dis' || APP.ui.sending ? 'disabled' : ''} data-act="power" data-arg="${d.id}" aria-label="Bật/tắt">${icon('power', 44)}</button>
           ${APP.ui.sending ? `<p class="t-cap row" style="gap:6px;margin-top:16px">${icon('refresh', 14, 'class="spin"')} Đang kết nối...</p>` : ''}
           ${d.status === 'dis' ? `<p class="t-body center" style="color:var(--text-2);margin:18px 12px 12px">Thiết bị đang mất kết nối. Hãy kiểm tra nguồn điện và Wi-Fi của thiết bị rồi thử lại.</p>
             <button class="btn btn--outline btn--sm" style="width:auto;padding:0 18px" data-go="wifiGuide" data-p='${attr({ id: d.id })}'>${icon('wifi', 18)} Cấu hình lại Wi-Fi</button>` : ''}</div>`;
@@ -447,7 +447,7 @@ const SCREENS = {
       const d = getDev(p.id);
       return {
         html: `${navbar('Thông tin thiết bị')}<div class="scroll">
-        <div class="product" style="background:var(--surface-3)">${d.type === 'washer' ? '<img src="assets/img/washer.png" alt="">' : `<span style="color:var(--text-3)">${icon(DEVICE_META[d.type].icon, 110, 'stroke-width="1"')}</span>`}
+        <div class="product" style="background:var(--surface-3)">${d.type === 'washer' ? '<img src="assets/img/washer.png" alt="">' : `<span style="color:var(--text-3)">${icon(DEVICE_META[d.type].icon, 110)}</span>`}
         <span class="tag chip-status ${statusCls(d.status)}">● ${statusLabel(d.status)}</span></div>
         <div class="row row--between" style="margin:18px 0 12px"><h2 style="margin:0;font-size:22px;text-transform:uppercase">${esc(d.product)}</h2><button class="icon-btn" data-act="renameDevice" data-arg="${d.id}" aria-label="Đổi tên">${icon('pencil', 20)}</button></div>
         <div class="card">${[['Tên thiết bị', d.name], ['Tên model', d.model], ['Số serial', d.serial], ['Loại sản phẩm', DEVICE_META[d.type].label], ['Phòng', roomName(d.room)],
@@ -605,7 +605,7 @@ const SCREENS = {
     render: (p, v) => {
       const rooms = v === 1 ? [] : homeRooms();
       return {
-        html: `${navbar('Quản lý phòng', { right: `<button class="icon-btn" data-act="addRoom" aria-label="Thêm phòng"><span style="width:26px;height:26px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center">${icon('plus', 16, 'stroke-width="2.6"')}</span></button>` })}
+        html: `${navbar('Quản lý phòng', { right: `<button class="icon-btn" data-act="addRoom" aria-label="Thêm phòng"><span style="width:26px;height:26px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center">${icon('plus', 16)}</span></button>` })}
         <div class="scroll">${rooms.length ? `<div class="stack">${rooms.map(roomCard).join('')}</div>` : emptyCard('Chưa có phòng nào', 'Nhấn + ở góc trên để tạo phòng đầu tiên cho ngôi nhà của bạn.')}</div>`
       };
     }
@@ -649,7 +649,7 @@ const SCREENS = {
         ${[['energy', 'bolt', 'Quản lý năng lượng', 'Theo dõi mức tiêu thụ điện, xem biểu đồ, phân tích và tối ưu hóa sử dụng năng lượng'],
           ['bills', 'dollar', 'Quản lý hóa đơn', 'Tải hóa đơn, xem hóa đơn và chi tiết thanh toán'],
           ['cost', 'edit', 'Cài đặt chi phí', 'Thiết lập đơn giá điện tự nhập hoặc theo biểu giá bậc thang EVN']].map(([go, ic, t, d]) =>
-          `<button class="list-item" style="padding:20px 18px;border-radius:20px;align-items:center" data-go="${go}"><span class="tile-ico tile-ico--round">${icon(ic, 20, ic === 'dollar' ? 'stroke-width="2.2"' : '')}</span>
+          `<button class="list-item" style="padding:20px 18px;border-radius:20px;align-items:center" data-go="${go}"><span class="tile-ico tile-ico--round">${icon(ic, 20)}</span>
           <div class="grow"><div style="font-weight:600;font-size:17px">${t}</div><div class="t-body" style="color:var(--text-2);margin-top:4px;font-size:13.5px">${d}</div></div><span class="chev">${icon('chevR', 18)}</span></button>`).join('')}
         </div></div>`
     })
@@ -659,7 +659,7 @@ const SCREENS = {
     title: 'Quản lý năng lượng', group: 6, states: ['Có dữ liệu', 'Chưa có dữ liệu', 'Lỗi tải dữ liệu'],
     render: (p, v) => {
       const per = APP.ui.period || 'Ngày'; const set = ENERGY[per]; const devs = homeDevices().filter((d) => d.kwh > 0);
-      const costCard = `<div class="card card--pad" style="position:relative;overflow:hidden"><div class="row row--between"><span class="tile-ico tile-ico--round tile-ico--grey" style="width:34px;height:34px">${icon('dollar', 16, 'stroke-width="2.4"')}</span>
+      const costCard = `<div class="card card--pad" style="position:relative;overflow:hidden"><div class="row row--between"><span class="tile-ico tile-ico--round tile-ico--grey" style="width:34px;height:34px">${icon('dollar', 16)}</span>
         <b>Chi phí điện năng</b><button class="icon-btn" style="width:34px;height:34px" data-go="cost" aria-label="Cài đặt chi phí">${icon('moreH', 20)}</button></div>
         ${v === 2 ? `<div style="margin-top:8px">${errBox('Không thể tải dữ liệu', '')}</div>` : `<div class="center" style="font-size:36px;font-weight:700;margin-top:8px">${v === 1 ? 0 : set.cost} <span style="font-size:18px;font-weight:500">VND</span></div>`}</div>`;
       const ratio = `<div class="card card--pad"><b>Tỷ lệ tiêu thụ điện</b><div style="margin-top:16px">${v === 2 ? errBox() : v === 1
@@ -759,7 +759,7 @@ const SCREENS = {
       const b = APP.bills.find((x) => x.id === p.id) || APP.bills[0];
       return {
         tab: 'utilities',
-        html: `${navbar('Chi tiết hóa đơn')}<div class="scroll"><div class="card card--pad center"><div class="t-body">${icon('dollar', 16, 'stroke-width="2.4" style="vertical-align:-3px"')} Số tiền (Vnđ)</div><div style="font-size:30px;font-weight:700;color:var(--lh-red);margin-top:4px">${vnd(b.amount)}</div></div>
+        html: `${navbar('Chi tiết hóa đơn')}<div class="scroll"><div class="card card--pad center"><div class="t-body">${icon('dollar', 16, 'style="vertical-align:-3px"')} Số tiền (Vnđ)</div><div style="font-size:30px;font-weight:700;color:var(--lh-red);margin-top:4px">${vnd(b.amount)}</div></div>
         <div class="dev-grid" style="margin-top:12px"><div class="card card--pad">${icon('layers', 18)}<div class="t-cap" style="margin-top:12px">Loại hóa đơn</div><b style="font-weight:500;font-size:13.5px">${BILL_META[b.type].label}</b></div>
         <div class="card card--pad">${icon('calendar', 18)}<div class="t-cap" style="margin-top:12px">Ngày lập hóa đơn</div><b style="font-weight:500;font-size:13.5px">${b.date}</b></div></div>
         <div class="row row--between" style="margin:16px 0 10px"><b style="font-weight:500;font-size:14px">Hình ảnh hóa đơn</b><button class="red t-cap row" style="gap:4px;color:var(--lh-red)" data-act="toast" data-arg="Phóng to ảnh (mô phỏng)">${icon('search', 14)} Phóng to</button></div>
@@ -874,7 +874,7 @@ function searchBody() {
   }
   const res = searchResults();
   if (!res.length) {
-    return `<div class="center" style="padding-top:60px"><div style="width:120px;height:120px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;margin:0 auto 26px;color:var(--text-3)">${icon('search', 56, 'stroke-width="1.4"')}</div>
+    return `<div class="center" style="padding-top:60px"><div style="width:120px;height:120px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;margin:0 auto 26px;color:var(--text-3)">${icon('search', 56)}</div>
       <h2 style="font-size:18px;margin:0 0 12px">Không tìm thấy thiết bị nào</h2><p class="t-body" style="color:var(--text-2);margin:0 10px 26px">Chúng tôi không tìm thấy thiết bị nào phù hợp với tìm kiếm của bạn. Vui lòng kiểm tra lại chính tả hoặc thử từ khóa khác.</p>
       <button class="btn" data-act="clearSearch">Thử lại</button><button class="btn btn--ghost" style="margin-top:8px" data-go="addDevice">Thêm thiết bị mới</button></div>`;
   }
@@ -911,8 +911,8 @@ function introArt2() {
     <div class="card" style="position:absolute;right:-14px;bottom:-30px;padding:10px;border-radius:16px">${donut([{ v: 35, color: 'var(--g70)' }, { v: 25, color: 'var(--g15)' }, { v: 25, color: 'var(--space-black)' }, { v: 15, color: 'var(--lh-red)' }], '<div style="font-size:8px">HÔM NAY<br><b style="font-size:12px">2,450</b></div>', { size: 92, stroke: 11 })}</div></div>`;
 }
 function introArt3() {
-  const b = (ic, x, y, s) => `<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-card)">${icon(ic, s * 0.42)}</span>`;
+  const b = (ic, x, y, s) => `<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-card)">${icon(ic, 26)}</span>`;
   return `<div style="position:relative;width:290px;height:300px">
     <span style="position:absolute;left:80px;top:80px;width:130px;height:130px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--font-brand);color:var(--lh-red);font-size:52px;letter-spacing:-3px;box-shadow:var(--shadow-card)">LH</span>
-    ${b('home', 40, 10, 62)}${b('share', 145, 0, 50)}${b('users', 222, 30, 66)}${b('userPlus', 6, 116, 46)}${b('wifi', 236, 130, 50)}${b('phoneLine', 22, 190, 72)}${b('lock', 178, 222, 64)}</div>`;
+    ${b('home', 40, 10, 62)}${b('share', 145, 0, 50)}${b('users', 222, 30, 66)}${b('userPlus', 6, 116, 46)}${b('wifi', 236, 130, 50)}${b('phone', 22, 190, 72)}${b('lock', 178, 222, 64)}</div>`;
 }

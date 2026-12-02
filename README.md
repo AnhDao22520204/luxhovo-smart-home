@@ -31,6 +31,7 @@ Thiết kế: **Phạm Thị Anh Đào**
 | Jade White | `#FAFAFA` |
 | Font | Lexend (Google Fonts) |
 | Bo góc | 8 / 16 / 24 px |
+| Icon | [Lucide](https://lucide.dev) – bộ icon nét 24px, bo tròn đầu nét (ISC License) |
 
 ## Cấu trúc
 

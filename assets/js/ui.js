@@ -79,7 +79,7 @@ function pendingCard(p) {
 }
 
 function emptyCard(title, text, withAdd = false) {
-  return `<div class="empty">${withAdd ? `<button class="add-blob" data-go="addDevice" aria-label="Thêm thiết bị">${icon('plus', 44, 'stroke-width="2.4"')}</button>` : ''}
+  return `<div class="empty">${withAdd ? `<button class="add-blob" data-go="addDevice" aria-label="Thêm thiết bị">${icon('plus', 44)}</button>` : ''}
     <p class="empty__title">${title}</p><p class="empty__text">${text}</p></div>`;
 }
 function errBox(title = 'Không thể tải dữ liệu', text = 'Có lỗi xảy ra khi tải thông tin năng lượng. Vui lòng kiểm tra kết nối mạng.') {
@@ -88,13 +88,13 @@ function errBox(title = 'Không thể tải dữ liệu', text = 'Có lỗi xả
 
 /* ============ Overlays ============ */
 function confirmModal({ title, text, ok = 'Xác nhận', cancel = 'Hủy', act, arg = '', kind = 'warn' }) {
-  const ico = kind === 'ok' ? `<div class="ok-ico">${icon('check', 28, 'stroke-width="2.6"')}</div>` : `<div class="warn-ico" style="width:60px;height:60px">${icon('alert', 28)}</div>`;
+  const ico = kind === 'ok' ? `<div class="ok-ico">${icon('check', 28)}</div>` : `<div class="warn-ico" style="width:60px;height:60px">${icon('alert', 28)}</div>`;
   return `<div class="modal">${ico}<p class="modal__title">${title}</p>${text ? `<p class="modal__text">${text}</p>` : '<div style="height:12px"></div>'}
     <div class="btn-row">${act ? `<button class="btn btn--pill" data-act="${act}" data-arg="${esc(arg)}">${ok}</button>` : ''}
     ${cancel ? `<button class="btn btn--outline btn--pill" data-act="closeOverlay">${cancel}</button>` : ''}</div></div>`;
 }
 function infoModal({ title, text = '', kind = 'ok', btn = 'Đóng', act = 'closeOverlay', arg = '' }) {
-  const ico = kind === 'ok' ? `<div class="ok-ico">${icon('check', 28, 'stroke-width="2.6"')}</div>` : `<div class="warn-ico" style="width:60px;height:60px">${icon('alert', 28)}</div>`;
+  const ico = kind === 'ok' ? `<div class="ok-ico">${icon('check', 28)}</div>` : `<div class="warn-ico" style="width:60px;height:60px">${icon('alert', 28)}</div>`;
   return `<div class="modal">${ico}<p class="modal__title">${title}</p>${text ? `<p class="modal__text">${text}</p>` : '<div style="height:12px"></div>'}
     <button class="btn btn--pill" data-act="${act}" data-arg="${esc(arg)}">${btn}</button></div>`;
 }
@@ -201,5 +201,5 @@ function calendarHTML(selected = [18], act = 'pickDate') {
 /* Avatar dạng icon (không dùng ảnh người) */
 function avatarIcon(cls = '', style = '') {
   const xl = /avatar--xl/.test(cls);
-  return `<span class="avatar avatar--icon ${cls}"${style ? ` style="${style}"` : ''} aria-hidden="true">${icon('user', xl ? 46 : 22, 'stroke-width="1.6"')}</span>`;
+  return `<span class="avatar avatar--icon ${cls}"${style ? ` style="${style}"` : ''} aria-hidden="true">${icon('user', xl ? 46 : 22)}</span>`;
 }
