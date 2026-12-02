@@ -704,3 +704,15 @@ svg { flex: none; }
   box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
 }
 @media (max-width: 430px) { .fab-menu { display: grid; } .side.is-open ~ .fab-menu { display: none; } }
+
+/* Intro: các ô tròn bay lơ lửng tại chỗ */
+@keyframes float-bob {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -6px); }
+  50% { transform: translate(0, -9px); }
+  75% { transform: translate(-2px, -4px); }
+}
+.float-bubble { animation: float-bob var(--fd, 3.6s) ease-in-out var(--fdl, 0s) infinite; will-change: transform; }
+.float-bubble--center { --fd: 5s; animation-name: float-center; }
+@keyframes float-center { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .float-bubble { animation: none; } }

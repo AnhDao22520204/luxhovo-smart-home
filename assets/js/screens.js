@@ -891,8 +891,9 @@ function introArt2() {
     <div class="card" style="position:absolute;right:-14px;bottom:-30px;padding:10px;border-radius:16px">${donut([{ v: 35, color: 'var(--g70)' }, { v: 25, color: 'var(--g15)' }, { v: 25, color: 'var(--space-black)' }, { v: 15, color: 'var(--lh-red)' }], '<div style="font-size:8px">HÔM NAY<br><b style="font-size:12px">2,450</b></div>', { size: 92, stroke: 11 })}</div></div>`;
 }
 function introArt3() {
-  const b = (ic, x, y, s) => `<span style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-card)">${icon(ic, 26)}</span>`;
+  let fi = 0;
+  const b = (ic, x, y, s) => `<span class="float-bubble" style="--fd:${(3.2 + (fi % 3) * 0.7).toFixed(1)}s;--fdl:${(-(fi++) * 0.55).toFixed(2)}s;position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-card)">${icon(ic, 26)}</span>`;
   return `<div style="position:relative;width:290px;height:300px">
-    <span style="position:absolute;left:80px;top:80px;width:130px;height:130px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--font-brand);color:var(--lh-red);font-size:52px;letter-spacing:-3px;box-shadow:var(--shadow-card)">LH</span>
+    <span class="float-bubble float-bubble--center" style="position:absolute;left:80px;top:80px;width:130px;height:130px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--font-brand);color:var(--lh-red);font-size:52px;letter-spacing:-3px;box-shadow:var(--shadow-card)">LH</span>
     ${b('home', 40, 10, 62)}${b('share', 145, 0, 50)}${b('users', 222, 30, 66)}${b('userPlus', 6, 116, 46)}${b('wifi', 236, 130, 50)}${b('phone', 22, 190, 72)}${b('lock', 178, 222, 64)}</div>`;
 }
