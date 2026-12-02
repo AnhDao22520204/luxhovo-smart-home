@@ -6,7 +6,7 @@ Thiết kế: **Phạm Thị Anh Đào**
 
 ## Tính năng
 
-- **47 màn hình**, chia 8 nhóm theo các module trong báo cáo:
+- **46 màn hình**, chia 8 nhóm theo các module trong báo cáo:
   - **Xác thực:** Splash, Giới thiệu, Đăng nhập, Đăng ký, OTP, Quên mật khẩu, Đặt lại mật khẩu.
   - **Trang chủ & thiết bị:** Trang chủ (có / chưa có thiết bị), Danh sách thiết bị.
   - **Tìm kiếm & thông báo.**
@@ -41,7 +41,7 @@ assets/css/style.css    Token, component, dark mode, responsive
 assets/js/icons.js      Bộ icon SVG + minh họa phòng
 assets/js/data.js       Dữ liệu mẫu (nhà, phòng, thiết bị, hóa đơn, năng lượng…)
 assets/js/ui.js         Component dùng chung (card, toggle, modal, biểu đồ SVG…)
-assets/js/screens.js    Định nghĩa 47 màn hình
+assets/js/screens.js    Định nghĩa 46 màn hình
 assets/js/app.js        State, điều hướng, xử lý sự kiện, mô tả flow
 assets/img/             Ảnh thiết bị, avatar, tem serial
 ```

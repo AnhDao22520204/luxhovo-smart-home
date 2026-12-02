@@ -16,7 +16,6 @@ const FLOW = {
   forgot: 'Nhập email → Gửi OTP → xác thực → đặt mật khẩu mới.',
   resetPw: 'Nhập mật khẩu mới + xác nhận → Lưu → thông báo thành công → Đăng nhập.',
   home: 'Phase 2: xem nhà hiện tại, điện năng, phòng, thiết bị, yêu cầu chờ duyệt và tiện ích hỗ trợ. Đổi nhà bằng dropdown tên nhà.',
-  home1: 'Phase 1: tổng điện năng hôm nay, danh sách thiết bị (bật/tắt nhanh), thiết bị đang chờ duyệt.',
   devices: 'Tab Thiết bị → danh sách theo nhóm → bật/tắt hoặc chọn thiết bị để điều khiển.',
   search: 'Bấm tìm kiếm → nhập từ khóa → hiển thị kết quả, không có thì hiện empty state.',
   notifications: 'Bấm chuông → danh sách thông báo; chạm để đánh dấu đã đọc.',

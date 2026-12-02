@@ -200,26 +200,6 @@ const SCREENS = {
     }
   },
 
-  home1: {
-    title: 'Trang chủ (phase 1)', group: 1, states: ['Có thiết bị', 'Chưa có thiết bị'],
-    render: (p, v) => {
-      const empty = v === 1;
-      return {
-        tab: 'home',
-        html: `<div class="topbar"><h1 class="h-page">Trang chủ</h1>${topActions()}</div>
-        <div class="scroll">
-          <div class="energy-hero"><div class="row row--between" style="position:relative;z-index:1"><span style="font-weight:600;display:flex;gap:6px;align-items:center"><span class="red">${icon('bolt', 16)}</span>Tổng điện năng hôm nay</span><span style="font-size:12px;color:#bdbdbd">${today()}</span></div>
-          <div class="row row--between" style="margin-top:10px;position:relative;z-index:1"><span style="font-size:30px;font-weight:700">${empty ? 0 : 12.4} <small style="font-size:14px;font-weight:400;color:#bdbdbd">kWh</small></span>
-          <button class="btn-red-pill" data-go="energy">Xem chi tiết ${icon('arrowR', 14)}</button></div></div>
-          <div class="section-head"><h2 class="h-section">Thiết bị của bạn</h2><button class="see-all" data-tab="devices">Xem tất cả</button></div>
-          ${empty ? emptyCard('Chưa có thiết bị nào', 'Nhấn nút + để thêm thiết bị mới', true) : `<div class="dev-grid">${homeDevices().map(devCard).join('')}</div>`}
-          <div class="section-head"><h2 class="h-section">Thiết bị đang chờ duyệt</h2></div>
-          ${!empty && APP.pending.length ? `<div class="stack">${APP.pending.map(pendingCard).join('')}</div>` : emptyCard('Chưa có thiết bị nào', 'Bạn chưa gửi yêu cầu truy cập thiết bị nào.')}
-        </div>`
-      };
-    }
-  },
-
   devices: {
     title: 'Danh sách thiết bị', group: 1, states: ['Có thiết bị', 'Chưa có thiết bị', 'Đang tải', 'Lỗi tải dữ liệu'],
     render: (p, v) => {
