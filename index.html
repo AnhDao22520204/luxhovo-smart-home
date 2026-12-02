@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LUX HOVO Smart Home – Prototype</title>
+  <meta name="description" content="Prototype HTML tương tác của ứng dụng Smart Home LuxHovo – UX/UI Internship.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23be2629'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='white'%3ELH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="showcase">
+    <aside class="side">
+      <div class="side__brand">
+        <div class="side__logo">LH</div>
+        <div>
+          <div class="side__title">LUX HOVO Smart Home</div>
+          <div class="side__sub">Prototype · <span id="count">0</span> màn hình</div>
+        </div>
+        <button id="menu-toggle" class="menu-toggle seg" style="margin-left:auto;padding:8px 10px;color:#fff" aria-label="Danh sách màn hình">☰</button>
+      </div>
+      <p class="side__desc">Bản HTML tương tác dựng lại từ thiết kế Figma của dự án Smart Home LuxHovo (UX/UI Designer Intern – Công ty TNHH Tập đoàn Rita Võ). Bấm trực tiếp trong điện thoại hoặc chọn màn hình bên dưới.</p>
+      <div class="side__controls">
+        <div class="seg" role="group" aria-label="Giao diện">
+          <button data-theme-set="light">☀ Sáng</button>
+          <button data-theme-set="dark">☾ Tối</button>
+        </div>
+        <div class="seg"><button id="reset" title="Đặt lại dữ liệu mẫu">↺ Reset</button></div>
+      </div>
+      <nav id="side-nav" class="side__nav"></nav>
+      <p class="side__foot">Design System: Lux Hovo Red #BE2629 · Space Black #0A0A0A · Steel Grey #4C4C4C · Font Lexend.<br>Thiết kế: Phạm Thị Anh Đào.</p>
+    </aside>
+
+    <main class="stage">
+      <div id="states" class="states"></div>
+      <div class="phone"><div id="screen" class="screen"></div></div>
+      <p id="hint" class="hint"></p>
+    </main>
+  </div>
+  <button class="fab-menu" id="fab-menu" aria-label="Danh sách màn hình">☰</button>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/screens.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
