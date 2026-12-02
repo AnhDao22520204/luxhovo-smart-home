@@ -2,6 +2,8 @@
 
 Prototype tương tác (HTML/CSS/JS thuần, không cần build) của ứng dụng **Smart Home LuxHovo**, dựng lại từ thiết kế Figma trong báo cáo thực tập UX/UI Designer Intern – Công ty TNHH Tập đoàn Rita Võ.
 
+👉 **Xem trực tiếp:** https://anhdao22520204.github.io/luxhovo-smart-home/
+
 Thiết kế: **Phạm Thị Anh Đào**
 
 ## Tính năng
