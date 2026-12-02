@@ -873,15 +873,21 @@ function googleSheet() {
 
 /* Intro illustrations */
 function introArt1() {
-  return `<div style="position:relative;width:250px;height:280px">
-    <div style="position:absolute;left:8px;top:16px;width:140px;height:250px;border-radius:24px;background:#111;padding:7px;transform:rotate(-10deg);box-shadow:0 18px 30px rgba(0,0,0,.25)">
-      <div style="background:#eff2f6;border-radius:18px;height:100%;padding:12px 9px;display:flex;flex-direction:column;gap:6px">
-        <span class="brand-logo" style="font-size:11px">LUX HOVO</span><b style="font-size:9px;color:#0a0a0a">Nhà của Anh Đào</b>
-        <div style="background:#0a0a0a;border-radius:8px;height:32px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">${'<div style="background:#fff;border-radius:7px;height:44px"></div>'.repeat(4)}</div></div></div>
-    <div style="position:absolute;right:4px;top:52px;width:130px;height:230px;border-radius:24px;background:#111;padding:7px;transform:rotate(8deg);box-shadow:0 18px 30px rgba(0,0,0,.25)">
-      <div style="background:#eff2f6;border-radius:18px;height:100%;padding:12px 9px;display:flex;flex-direction:column;gap:7px;align-items:center">
-        <b style="font-size:8px;color:#0a0a0a">Thêm thiết bị</b><span class="lh-mark" style="width:30px;height:30px;font-size:13px;box-shadow:0 0 0 1px #eee">LH</span>
-        <div style="background:#0a0a0a;border-radius:7px;height:22px;width:100%"></div><div style="background:#fff;border-radius:7px;height:22px;width:100%"></div><div style="background:#fff;border-radius:7px;height:40px;width:100%;margin-top:6px"></div></div></div></div>`;
+  // Hai điện thoại hiển thị màn hình thật của app (Trang chủ + Thêm thiết bị), thu nhỏ
+  return `<div style="position:relative;width:272px;height:310px">
+    ${miniPhone('home', { left: 4, top: 6, w: 140, rot: -10 })}
+    ${miniPhone('addDevice', { right: 0, top: 40, w: 128, rot: 8 })}</div>`;
+}
+/* Render một màn hình thật vào khung điện thoại nhỏ (chỉ để xem, không bấm được) */
+function miniPhone(key, { left, right, top, w, rot }) {
+  const W = 390, H = 844, pad = 7, inner = w - pad * 2, k = inner / W, h = Math.round(H * k);
+  const out = SCREENS[key].render({}, 0);
+  const pos = left != null ? `left:${left}px` : `right:${right}px`;
+  return `<div class="mini-phone" style="${pos};top:${top}px;width:${w}px;height:${h + pad * 2}px;transform:rotate(${rot}deg)" inert aria-hidden="true">
+    <div class="mini-phone__clip" style="width:${inner}px;height:${h}px">
+      <div class="screen mini-phone__screen" style="width:${W}px;height:${H}px;transform:scale(${k})">
+        ${statusBar(APP.theme === 'dark')}<div class="view">${out.html}</div>${out.tab ? tabbar(out.tab) : ''}<div class="homebar"></div>
+      </div></div></div>`;
 }
 function introArt2() {
   return `<div style="position:relative;width:290px"><div class="card card--pad" style="border-radius:20px"><div class="row row--between"><div><div class="t-cap" style="letter-spacing:.06em">ENERGY USAGE</div><b style="font-size:22px">24.5 kWh</b></div>
