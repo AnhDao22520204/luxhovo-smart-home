@@ -352,7 +352,7 @@ const ACT = {
   /* members */
   mtab: (t) => { APP.ui.mtab = t; render(); },
   role: (r) => { APP.ui.role = r; render(); },
-  acceptReq: (id) => { const r = APP.requests.find((x) => x.id === id); APP.requests = APP.requests.filter((x) => x.id !== id); APP.members.push({ id: 'm' + Date.now(), name: r.name, email: '', role: 'member', avatar: r.avatar }); toast(`Đã chấp nhận ${r.name}`); },
+  acceptReq: (id) => { const r = APP.requests.find((x) => x.id === id); APP.requests = APP.requests.filter((x) => x.id !== id); APP.members.push({ id: 'm' + Date.now(), name: r.name, email: '', role: 'member' }); toast(`Đã chấp nhận ${r.name}`); },
   askRejectReq: (id) => openOverlay(confirmModal({ title: 'Từ chối', text: `Bạn có chắc muốn từ chối thành viên ${esc(APP.requests.find((x) => x.id === id).name)}`, act: 'doRejectReq', arg: id })),
   doRejectReq: (id) => { APP.requests = APP.requests.filter((x) => x.id !== id); APP.overlay = null; toast('Đã từ chối yêu cầu'); },
   saveRole: (id) => { const m = APP.members.find((x) => x.id === id); m.role = APP.ui.role || m.role; back(); toast('Đã cập nhật quyền thành viên'); },
@@ -363,7 +363,7 @@ const ACT = {
     if (!isEmail(e)) return ACT.demoMemberInvalid();
     if (APP.members.some((m) => m.email.toLowerCase() === e.toLowerCase())) return ACT.demoMemberJoined();
     if (e.endsWith('@test.com')) return ACT.demoMemberMissing();
-    APP.members.push({ id: 'm' + Date.now(), name: e.split('@')[0], email: e, role: APP.ui.role || 'member', avatar: 'assets/img/avatar-b.png' });
+    APP.members.push({ id: 'm' + Date.now(), name: e.split('@')[0], email: e, role: APP.ui.role || 'member' });
     ACT.demoMemberOk();
   },
   demoMemberOk: () => openOverlay(infoModal({ title: 'Thêm thành viên thành công', act: 'memberDone' })),

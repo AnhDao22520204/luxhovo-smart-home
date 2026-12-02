@@ -197,3 +197,9 @@ function calendarHTML(selected = [18], act = 'pickDate') {
   return `<div class="cal"><div class="row row--between" style="margin-bottom:10px"><b>May 2026</b><span class="row" style="gap:6px;color:var(--text-3)">${icon('chevL', 18)}${icon('chevR', 18)}</span></div>
     <div class="cal__grid">${cells}</div></div>`;
 }
+
+/* Avatar dạng icon (không dùng ảnh người) */
+function avatarIcon(cls = '', style = '') {
+  const xl = /avatar--xl/.test(cls);
+  return `<span class="avatar avatar--icon ${cls}"${style ? ` style="${style}"` : ''} aria-hidden="true">${icon('user', xl ? 46 : 22, 'stroke-width="1.6"')}</span>`;
+}

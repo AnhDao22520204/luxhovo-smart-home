@@ -1,6 +1,6 @@
 /* Dữ liệu mẫu cho prototype (mô phỏng cấu trúc User → Home → Room → Device) */
 const SEED = () => ({
-  user: { name: 'Nguyễn A', email: 'alkdn@gmail.com', phone: '8147452245', avatar: 'assets/img/avatar-a.png' },
+  user: { name: 'Nguyễn A', email: 'alkdn@gmail.com', phone: '8147452245' },
   homeIdx: 0,
   homes: [
     { id: 'h1', name: 'Nhà của Anh Đào', addr: 'Phường An Khánh, TP.HCM' },
@@ -29,15 +29,15 @@ const SEED = () => ({
     { id: 'p1', name: 'Lò nướng', type: 'oven', owner: 'Phạm A', date: '25/10/2026' }
   ],
   members: [
-    { id: 'm1', name: 'Nguyễn A', email: 'NguyenA@gmail.com', role: 'owner', me: true, avatar: 'assets/img/avatar-c.png' },
-    { id: 'm2', name: 'Phạm B', email: 'PhamB@gmail.com', role: 'member', avatar: 'assets/img/avatar-b.png' },
-    { id: 'm3', name: 'Trần C', email: 'TranC@gmail.com', role: 'member', avatar: 'assets/img/avatar-b.png' },
-    { id: 'm4', name: 'Lê D', email: 'LeD@gmail.com', role: 'member', avatar: 'assets/img/avatar-b.png' }
+    { id: 'm1', name: 'Nguyễn A', email: 'NguyenA@gmail.com', role: 'owner', me: true },
+    { id: 'm2', name: 'Phạm B', email: 'PhamB@gmail.com', role: 'member' },
+    { id: 'm3', name: 'Trần C', email: 'TranC@gmail.com', role: 'member' },
+    { id: 'm4', name: 'Lê D', email: 'LeD@gmail.com', role: 'member' }
   ],
   requests: [
-    { id: 'q1', name: 'Nguyễn A', time: '2h ago', avatar: 'assets/img/avatar-a.png' },
-    { id: 'q2', name: 'Hoàng E', time: '03/02/2026', avatar: 'assets/img/avatar-a.png' },
-    { id: 'q3', name: 'Võ F', time: '11/1/2026', avatar: 'assets/img/avatar-a.png' }
+    { id: 'q1', name: 'Nguyễn A', time: '2h ago' },
+    { id: 'q2', name: 'Hoàng E', time: '03/02/2026' },
+    { id: 'q3', name: 'Võ F', time: '11/1/2026' }
   ],
   notifications: [
     { id: 'n1', text: 'Phạm A đã gửi yêu cầu tham gia thiết bị Tủ lạnh', time: '2m ago', read: false },

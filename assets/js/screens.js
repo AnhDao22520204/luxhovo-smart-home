@@ -467,11 +467,11 @@ const SCREENS = {
       const tab = APP.ui.mtab || 'members'; const reqs = APP.ui.noReq ? [] : APP.requests;
       const body = tab === 'members'
         ? `<div class="t-cap" style="margin:4px 0 10px">Tất cả thành viên (${APP.members.length})</div><div class="stack">${APP.members.map((m) => `
-          <button class="list-item" data-go="memberDetail" data-p='${attr({ id: m.id })}'><img class="avatar ${m.role === 'owner' ? 'avatar--owner' : ''}" src="${m.avatar}" alt="">
+          <button class="list-item" data-go="memberDetail" data-p='${attr({ id: m.id })}'>${avatarIcon(m.role === 'owner' ? 'avatar--owner' : '')}
           <div class="grow"><div class="list-item__title">${esc(m.name)} ${m.me ? '<span class="badge badge--soft">BẠN</span>' : ''}</div><div class="list-item__sub">${m.role === 'owner' ? 'Chủ sở hữu' : 'Thành viên'}</div></div><span class="chev">${icon('chevR', 18)}</span></button>`).join('')}</div>`
         : `<div class="row row--between t-cap" style="margin:4px 0 10px"><span>Yêu cầu truy cập</span><span>${reqs.length} yêu cầu</span></div>
-          ${reqs.length ? `<div class="stack">${reqs.map((r) => `<div class="card card--pad"><div class="row"><img class="avatar" src="${r.avatar}" alt=""><b class="grow" style="font-weight:500">${esc(r.name)}</b><span class="t-cap">${r.time}</span></div>
-          <div class="btn-row" style="margin:12px 0 0 56px"><button class="btn btn--sm" data-act="acceptReq" data-arg="${r.id}">Chấp nhận</button><button class="btn btn--outline btn--sm red" data-act="askRejectReq" data-arg="${r.id}">Từ chối</button></div></div>`).join('')}</div>`
+          ${reqs.length ? `<div class="stack">${reqs.map((r) => `<div class="card card--pad"><div class="row">${avatarIcon()}<b class="grow" style="font-weight:500">${esc(r.name)}</b><span class="t-cap">${r.time}</span></div>
+          <div class="btn-row" style="margin:12px 0 0 56px"><button class="btn btn--outline btn--hover-dark btn--sm" data-act="acceptReq" data-arg="${r.id}">Chấp nhận</button><button class="btn btn--outline btn--hover-dark btn--sm" data-act="askRejectReq" data-arg="${r.id}">Từ chối</button></div></div>`).join('')}</div>`
           : '<p class="center t-body" style="color:var(--text-2);margin-top:20px">Chưa có yêu cầu nào đang chờ duyệt</p>'}`;
       return {
         html: `${navbar('Thành viên thiết bị')}${tabsHTML([['members', 'Thành viên'], ['pending', 'Đang chờ duyệt']], tab, 'mtab')}
@@ -487,7 +487,7 @@ const SCREENS = {
       const role = APP.ui.role || m.role;
       return {
         html: `${navbar('Thành viên thiết bị')}<div class="scroll">
-        <div class="card card--pad center"><img class="avatar avatar--xl ${m.role === 'owner' ? 'avatar--owner' : ''}" src="${m.avatar}" alt="" style="margin:4px auto 10px;display:block">
+        <div class="card card--pad center">${avatarIcon('avatar--xl ' + (m.role === 'owner' ? 'avatar--owner' : ''), 'margin:4px auto 10px')}
         <b style="font-weight:500">${esc(m.name)}</b><div class="t-cap" style="margin-top:2px">${esc(m.email)}</div></div>
         ${m.me ? '<div class="card card--pad center t-body" style="margin-top:14px">Bạn đang là chủ sở hữu của thiết bị này</div>' : `
         <h3 style="font-size:13px;letter-spacing:.06em;color:var(--text-2);margin:22px 0 10px">CHỌN QUYỀN</h3>${roleCards(role)}`}</div>
@@ -802,7 +802,7 @@ const SCREENS = {
       return {
         tab: 'profile',
         html: `<div class="topbar"><h1 style="margin:0;font-size:22px">Thông tin cá nhân</h1></div><div class="scroll">
-        <div class="avatar-wrap"><img class="avatar avatar--xl" src="${u.avatar}" alt="Ảnh đại diện"><button class="avatar-edit" data-act="toast" data-arg="Chọn ảnh đại diện (mô phỏng)" aria-label="Đổi ảnh">${icon('pencil', 13)}</button></div>
+        <div class="avatar-wrap">${avatarIcon('avatar--xl')}<button class="avatar-edit" data-act="toast" data-arg="Chọn ảnh đại diện (mô phỏng)" aria-label="Đổi ảnh">${icon('pencil', 13)}</button></div>
         <p class="center" style="margin:10px 0 18px;font-size:17px">${esc(u.name)}</p>
         <div class="card card--pad"><div class="row" style="gap:8px;margin-bottom:14px"><span class="red">${icon('user', 20)}</span><b>Thông tin tài khoản</b></div>
           ${[['Họ và tên', u.name, 'name', 'pencil'], ['Email', u.email, '', ''], ['Số điện thoại', u.phone, 'phone', 'pencil'], ['Mật khẩu', '••••••••', 'pw', 'chevR']].map(([k, val, key, ic]) =>
@@ -821,7 +821,7 @@ const SCREENS = {
     onState: (i) => { APP.errors = i === 1 ? { cur: 'Mật khẩu hiện tại không đúng', np: 'Mật khẩu phải có ít nhất 8 ký tự', cf: 'Mật khẩu không trùng khớp' } : {}; },
     render: () => ({
       tab: 'profile',
-      html: `${navbar('Đổi mật khẩu')}<div class="scroll"><img class="avatar avatar--xl" src="${APP.user.avatar}" alt="" style="display:block;margin:4px auto 8px"><p class="center" style="margin:0 0 16px">${esc(APP.user.name)}</p>
+      html: `${navbar('Đổi mật khẩu')}<div class="scroll">${avatarIcon('avatar--xl', 'margin:4px auto 8px')}<p class="center" style="margin:0 0 16px">${esc(APP.user.name)}</p>
         <form class="stack" style="gap:14px" data-submit="changePw" novalidate>
         ${field({ label: 'Mật khẩu hiện tại', name: 'cur', type: 'password', ph: 'Nhập mật khẩu hiện tại', err: APP.errors.cur, eye: true })}
         ${field({ label: 'Mật khẩu mới', name: 'np', type: 'password', ph: 'Nhập mật khẩu mới', err: APP.errors.np, eye: true })}
