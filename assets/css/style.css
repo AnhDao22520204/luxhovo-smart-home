@@ -374,10 +374,6 @@ svg { flex: none; }
   background: #0a0a0a; color: #fff; border-radius: 18px; padding: 16px 18px; position: relative; overflow: hidden;
 }
 [data-theme="dark"] .energy-hero { background: #2a2a2a; }
-.energy-hero::after {
-  content: ""; position: absolute; right: -18px; top: -24px; width: 120px; height: 120px;
-  background: radial-gradient(circle, rgba(190,38,41,.25), transparent 65%);
-}
 .energy-hero__stat { display: flex; align-items: center; gap: 10px; }
 .energy-hero__val { font-weight: 700; font-size: 18px; }
 .energy-hero__lbl { font-size: 11px; color: #9a9a9a; }
