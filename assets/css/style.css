@@ -511,8 +511,7 @@ svg { flex: none; }
 .otp.is-error input { border-color: var(--lh-red); }
 
 /* auth layout */
-.auth { background: var(--g15); }
-[data-theme="dark"] .auth { background: #121212; }
+.auth { background: var(--bg); } /* cùng nền với Trang chủ (sáng #eff2f6 / tối #161616) */
 .auth__logo { text-align: center; padding: 34px 0 30px; }
 .auth__logo .brand-logo { font-size: 36px; }
 .auth__card {
