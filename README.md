@@ -48,23 +48,3 @@ assets/js/app.js        State, điều hướng, xử lý sự kiện, mô tả 
 assets/img/             Ảnh thiết bị, avatar, tem serial
 ```
 
-## Chạy trên máy
-
-Mở thẳng `index.html` bằng trình duyệt là được. Hoặc chạy một server tĩnh:
-
-```bash
-python -m http.server 5178
-# mở http://localhost:5178
-```
-
-## Đưa lên GitHub Pages
-
-1. Tạo repo mới trên GitHub, ví dụ `luxhovo-smart-home`.
-2. Trong thư mục này, chạy:
-   ```bash
-   git remote add origin https://github.com/<username>/luxhovo-smart-home.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Trên GitHub, vào **Settings → Pages**. Ở **Source**, chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, rồi bấm **Save**.
-4. Sau khoảng 1–2 phút, trang sẽ có ở `https://<username>.github.io/luxhovo-smart-home/`.
