@@ -170,7 +170,7 @@ function donut(segs, center, { size = 190, stroke = 22, gap = 2 } = {}) {
   });
   return `<div style="position:relative;width:${size}px;height:${size}px;margin:0 auto">
     <svg width="${size}" height="${size}" style="transform:rotate(-90deg)">${segs.length ? arcs : `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="${stroke}"/>`}</svg>
-    <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center">${center}</div></div>`;
+    <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div style="max-width:${Math.round(size - stroke * 2 - 14)}px;line-height:1.25">${center}</div></div></div>`;
 }
 
 function progressRing(pct, size = 190) {

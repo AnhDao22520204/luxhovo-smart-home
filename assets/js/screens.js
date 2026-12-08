@@ -700,7 +700,7 @@ const SCREENS = {
         html: `${navbar('Quản lý hóa đơn', { right: `<button class="icon-btn" data-go="billFilter" aria-label="Lọc theo ngày">${icon('calendar', 20)}</button>` })}
         <div class="scroll"><div class="stack" style="gap:14px">${segmentHTML(['Ngày', 'Tuần', 'Tháng', 'Năm'], APP.ui.bperiod || 'Ngày', 'bperiod')}
         <div style="padding:6px 0">${donut(list.length ? Object.keys(BILL_META).map((k) => ({ v: by(k), color: BILL_META[k].color })) : [],
-          `<div><div class="t-body">Tổng</div><b style="font-size:20px">${vnd(total)}</b> <small>Vnđ</small></div>`, { size: 180, stroke: 34, gap: 0 })}</div>
+          `<div><div class="t-cap" style="color:var(--text-2)">Tổng</div><b style="font-size:19px;display:block;white-space:nowrap">${vnd(total)}</b><small style="color:var(--text-2)">Vnđ</small></div>`, { size: 196, stroke: 28, gap: 0 })}</div>
         <div class="card card--pad legend" style="margin:0">${Object.keys(BILL_META).map((k) => `<span style="align-items:flex-start"><i style="background:${BILL_META[k].color};margin-top:5px"></i><span style="display:block">${BILL_META[k].short}<br><span class="t-cap">${vnd(by(k))}Vnđ</span></span></span>`).join('')}</div>
         <div class="row row--between"><h2 class="h-section" style="font-size:15px">Danh sách hóa đơn</h2><button class="btn-red-pill" style="height:30px;padding:0 12px;font-size:12px" data-go="billCreate">${icon('plus', 14)} Tạo hóa đơn</button></div>
         ${list.length ? `<div class="stack" style="gap:10px">${list.map(billRow).join('')}</div>` : emptyCard('Chưa có hóa đơn nào', 'Nhấn “Tạo hóa đơn” để lưu hóa đơn điện, nước, internet của gia đình.')}</div></div>`
