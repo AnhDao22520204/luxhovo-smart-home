@@ -20,7 +20,7 @@ const SCREENS = {
     render: (p, v) => ({
       splash: v === 0 ? 'dark' : 'light',
       html: `<div class="splash ${v === 0 ? 'splash--dark' : ''}" data-go="intro" style="cursor:pointer">
-        ${v === 0 ? '<div class="lh-mark" style="width:64px;height:64px;font-size:28px">LH</div>' : '<div class="brand-logo" style="font-size:40px">LUX HOVO</div>'}
+        ${v === 0 ? logoApp(96) : logoWord(34)}
       </div>`
     })
   },
@@ -58,7 +58,7 @@ const SCREENS = {
     },
     render: () => ({
       auth: true,
-      html: `<div class="scroll scroll--flush"><div class="auth__logo"><span class="brand-logo">LUX HOVO</span></div>
+      html: `<div class="scroll scroll--flush"><div class="auth__logo">${logoWord(30)}</div>
         <form class="auth__card" data-submit="login" novalidate>
           <h1 class="auth__title">Đăng nhập</h1>
           <p class="auth__sub">Bạn chưa có tài khoản? <button type="button" class="link" data-go="signup">Đăng ký</button></p>
@@ -80,7 +80,7 @@ const SCREENS = {
     },
     render: () => ({
       auth: true,
-      html: `<div class="scroll scroll--flush"><div class="auth__logo" style="padding:22px 0 20px"><span class="brand-logo">LUX HOVO</span></div>
+      html: `<div class="scroll scroll--flush"><div class="auth__logo" style="padding:22px 0 20px">${logoWord(30)}</div>
         <form class="auth__card" data-submit="signup" novalidate>
           <h1 class="auth__title">Đăng ký</h1>
           <p class="auth__sub">Bạn đã có tài khoản? <button type="button" class="link" data-go="login">Đăng nhập</button></p>
@@ -160,7 +160,7 @@ const SCREENS = {
       const pend = empty ? [] : APP.pending;
       return {
         tab: 'home',
-        html: `<div class="topbar" style="padding-bottom:6px"><span class="brand-logo">LUX HOVO</span>${topActions()}</div>
+        html: `<div class="topbar" style="padding-bottom:6px">${logoWord(19)}${topActions()}</div>
         <div class="scroll">
           <div style="position:relative">
             <button class="home-switch" data-act="homeMenu">${esc(h.name)} ${icon('chevD', 18)}</button>
@@ -900,6 +900,6 @@ function introArt3() {
   let fi = 0;
   const b = (ic, x, y, s) => `<span class="float-bubble" style="--fd:${(3.2 + (fi % 3) * 0.7).toFixed(1)}s;--fdl:${(-(fi++) * 0.55).toFixed(2)}s;position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-card)">${icon(ic, 26)}</span>`;
   return `<div style="position:relative;width:290px;height:300px">
-    <span class="float-bubble float-bubble--center" style="position:absolute;left:80px;top:80px;width:130px;height:130px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--font-brand);color:var(--lh-red);font-size:52px;letter-spacing:-3px;box-shadow:var(--shadow-card)">LH</span>
+    <span class="float-bubble float-bubble--center" style="position:absolute;left:80px;top:80px;width:130px;height:130px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow-card)">${logoApp(78)}</span>
     ${b('home', 40, 10, 62)}${b('share', 145, 0, 50)}${b('users', 222, 30, 66)}${b('userPlus', 6, 116, 46)}${b('wifi', 236, 130, 50)}${b('phone', 22, 190, 72)}${b('lock', 178, 222, 64)}</div>`;
 }

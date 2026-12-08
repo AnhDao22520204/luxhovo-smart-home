@@ -141,7 +141,7 @@ function renderStage() {
   const states = s.states ? `<span class="states__label">Trạng thái:</span>${s.states.map((t, i) => `<button class="chip ${i === v ? 'is-active' : ''}" data-state="${i}">${t}</button>`).join('')}` : '';
   const demos = s.demos ? `<span class="states__label" style="margin-left:${states ? 8 : 0}px">Giả lập:</span>${s.demos.map(([t, a]) => `<button class="chip" data-demo="${a}">${t}</button>`).join('')}` : '';
   $('#states').innerHTML = states + demos;
-  $('#hint').innerHTML = `<b>${s.title}</b> — ${FLOW[APP.screen] || ''}`;
+  $('#hint').innerHTML = `<b>${s.title}</b><span class="hint__sep"> — </span>${FLOW[APP.screen] || ''}`;
 }
 function renderSidebar() {
   $('#side-nav').innerHTML = GROUPS.map((g, gi) => `<div class="side__group"><h3>${g}</h3>${Object.entries(SCREENS).filter(([, s]) => s.group === gi)
@@ -501,6 +501,15 @@ function onKey(e) {
 }
 function onSubmit(e) { const f = e.target.closest('[data-submit]'); if (!f) return; e.preventDefault(); SUBMIT[f.dataset.submit](); }
 
+/* Co khung điện thoại cho vừa chiều cao cửa sổ (laptop không phải cuộn) */
+function fitPhone() {
+  const phone = document.querySelector('.phone');
+  if (window.innerWidth <= 430) { phone.style.zoom = ''; return; }           // điện thoại thật: full màn hình
+  const reserve = window.innerWidth >= 1100 ? 48 : 196;                      // màn rộng: chip + mô tả nằm bên phải
+  const scale = Math.max(0.5, Math.min(1, (window.innerHeight - reserve) / 844));
+  phone.style.zoom = scale.toFixed(3);
+}
+
 function boot() {
   renderSidebar(); applyTheme();
   const screen = $('#screen');
@@ -518,6 +527,10 @@ function boot() {
   $('#reset').addEventListener('click', () => { const t = APP.theme; APP = Object.assign(SEED(), { theme: t, screen: 'home', params: {}, stack: [], variant: {}, form: {}, errors: {}, ui: {}, overlay: null, toast: null }); render(true); toast('Đã đặt lại dữ liệu mẫu'); });
   $('#menu-toggle').addEventListener('click', () => document.querySelector('.side').classList.toggle('is-open'));
   $('#fab-menu').addEventListener('click', () => document.querySelector('.side').classList.add('is-open'));
+
+  fitPhone();
+  window.addEventListener('resize', () => { fitPhone(); requestAnimationFrame(fitPhone); });
+  if (window.ResizeObserver) new ResizeObserver(fitPhone).observe(document.documentElement);
 
   const hash = location.hash.replace('#/', '');
   if (hash && SCREENS[hash]) { openFromSidebar(hash); return; }

@@ -203,3 +203,7 @@ function avatarIcon(cls = '', style = '') {
   const xl = /avatar--xl/.test(cls);
   return `<span class="avatar avatar--icon ${cls}"${style ? ` style="${style}"` : ''} aria-hidden="true">${icon('user', xl ? 46 : 22)}</span>`;
 }
+
+/* Logo chính thức: logo chữ (LUXHOVO) và logo hình (app icon LH) */
+function logoWord(h = 18, extra = '') { return `<img class="logo-word" src="assets/img/logo-wordmark.svg" alt="LUX HOVO" style="height:${h}px;${extra}">`; }
+function logoApp(size = 64, extra = '') { return `<img class="logo-app" src="assets/img/logo-app.svg" alt="LUX HOVO" style="width:${size}px;height:${size}px;${extra}">`; }
