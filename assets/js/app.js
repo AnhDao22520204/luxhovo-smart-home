@@ -465,7 +465,29 @@ function roomStep(n) {
 }
 
 /* ============ Events ============ */
+/* Dropdown tự vẽ: mở/đóng và chọn giá trị (không render lại màn hình) */
+function closeDropdowns(except) {
+  document.querySelectorAll('.dd.is-open').forEach((d) => { if (d !== except) { d.classList.remove('is-open'); d.querySelector('[data-dd-toggle]').setAttribute('aria-expanded', 'false'); } });
+}
+function onDropdownClick(e) {
+  const opt = e.target.closest('[data-dd-opt]'); const tog = e.target.closest('[data-dd-toggle]');
+  if (!opt && !tog) { closeDropdowns(); return false; }
+  e.preventDefault(); e.stopPropagation();
+  const dd = (opt || tog).closest('.dd');
+  if (tog) {
+    closeDropdowns(dd); const open = dd.classList.toggle('is-open'); tog.setAttribute('aria-expanded', String(open));
+    if (open) dd.querySelector('.dd__menu').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    return true;
+  }
+  const val = opt.dataset.ddOpt; APP.form[dd.dataset.dd] = val;
+  const out = dd.querySelector('.dd__value'); out.textContent = val; out.classList.remove('is-ph');
+  dd.querySelectorAll('.dd__opt').forEach((o) => { const on = o === opt; o.classList.toggle('is-selected', on); o.setAttribute('aria-selected', String(on)); });
+  dd.querySelector('.dd__btn').classList.remove('is-error');
+  closeDropdowns(); dd.querySelector('[data-dd-toggle]').focus();
+  return true;
+}
 function onClick(e) {
+  if (onDropdownClick(e)) return;
   const el = e.target.closest('[data-act],[data-go],[data-tab],[data-overlay]');
   if (!el) { if (APP.ui.homeMenu || APP.ui.ctlMenu) { APP.ui.homeMenu = false; APP.ui.ctlMenu = false; render(); } return; }
   if (el.hasAttribute('data-overlay') && e.target === el) { if (!['adding'].includes(APP.screen)) closeOverlay(); return; }
@@ -494,6 +516,7 @@ function onInput(e) {
   }
 }
 function onKey(e) {
+  if (e.key === 'Escape') closeDropdowns();
   if (e.target.dataset.otp !== undefined && e.key === 'Backspace' && !e.target.value && e.target.previousElementSibling) e.target.previousElementSibling.focus();
   if (e.target.dataset.live === 'search' && e.key === 'Enter') {
     const q = (APP.form.q || '').trim(); if (q && !APP.recent.includes(q)) APP.recent.unshift(q);

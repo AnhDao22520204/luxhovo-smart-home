@@ -348,9 +348,9 @@ const SCREENS = {
         <div class="card card--pad stack" style="gap:12px"><div class="row" style="gap:8px"><span class="red">${icon('shield', 20)}</span><b>Thông tin bảo hành</b></div>
           ${field({ label: 'Ngày hết hạn bảo hành', name: 'oExpire', type: 'date', grey: true })}
           <div class="field"><label>Thông tin liên hệ bảo hành</label>
-          <div class="input input--grey">${icon('user', 16)}<b style="font-size:13px;width:62px">Tên</b><input data-model="oCName" placeholder="AnhDao" value="${esc(APP.form.oCName || '')}"></div>
-          <div class="input input--grey">${icon('globe', 16)}<b style="font-size:13px;width:62px">Website</b><input data-model="oWeb" placeholder="http.." value="${esc(APP.form.oWeb || '')}"></div>
-          <div class="input input--grey">${icon('phone', 16)}<b style="font-size:13px;width:62px">SĐT</b><input data-model="oPhone" placeholder="0987213216" inputmode="tel" value="${esc(APP.form.oPhone || '')}"></div></div>
+          <div class="input input--grey">${icon('user', 16)}<span style="font-size:13px;width:62px;font-weight:400">Tên</span><input data-model="oCName" placeholder="AnhDao" value="${esc(APP.form.oCName || '')}"></div>
+          <div class="input input--grey">${icon('globe', 16)}<span style="font-size:13px;width:62px;font-weight:400">Website</span><input data-model="oWeb" placeholder="http.." value="${esc(APP.form.oWeb || '')}"></div>
+          <div class="input input--grey">${icon('phone', 16)}<span style="font-size:13px;width:62px;font-weight:400">SĐT</span><input data-model="oPhone" placeholder="0987213216" inputmode="tel" value="${esc(APP.form.oPhone || '')}"></div></div>
         </div><button type="submit" hidden></button></form></div>
         <div class="footer-cta"><button class="btn" data-act="submitForm" data-arg="otherDevice">Thêm thiết bị</button></div>`
     })

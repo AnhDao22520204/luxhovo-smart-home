@@ -113,11 +113,14 @@ function field({ label, name, type = 'text', ph = '', req = false, err = '', ico
       ${eye ? `<button type="button" data-act="peek" data-arg="f-${name}" aria-label="Hiện mật khẩu" style="color:var(--text-3)">${icon('eyeOff', 18)}</button>` : ''}
     </div>${err ? `<span class="field__err">${err}</span>` : ''}</div>`;
 }
+/* Dropdown tự vẽ (không dùng <select> gốc) – xử lý mở/chọn ở app.js (data-dd-*) */
 function selectField({ label, name, options, ph = '' }) {
   const v = APP.form[name] ?? '';
-  return `<div class="field"><label>${label}</label><div class="input"><select data-model="${name}">
-    ${ph ? `<option value="" ${v ? '' : 'selected'} disabled>${ph}</option>` : ''}
-    ${options.map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>${icon('chevD', 18)}</div></div>`;
+  return `<div class="field"><label>${label}</label><div class="dd" data-dd="${name}">
+    <button type="button" class="input dd__btn" data-dd-toggle aria-haspopup="listbox" aria-expanded="false">
+      <span class="dd__value ${v ? '' : 'is-ph'}" data-ph="${esc(ph)}">${esc(v || ph)}</span>${icon('chevD', 18)}</button>
+    <div class="dd__menu" role="listbox">${options.map((o) => `<button type="button" class="dd__opt ${o === v ? 'is-selected' : ''}" role="option" aria-selected="${o === v}" data-dd-opt="${esc(o)}"><span>${esc(o)}</span>${icon('check', 16)}</button>`).join('')}</div>
+  </div></div>`;
 }
 
 /* ============ Charts (SVG) ============ */

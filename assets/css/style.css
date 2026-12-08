@@ -471,6 +471,32 @@ svg { flex: none; }
 .input--grey { background: var(--surface-2); border-color: transparent; }
 .field__err { font-size: 12px; color: var(--lh-red); }
 .input select { appearance: none; cursor: pointer; }
+/* Dropdown tự vẽ */
+.dd { position: relative; }
+.dd__btn { width: 100%; text-align: left; cursor: pointer; }
+.dd__value { flex: 1; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd__value.is-ph { color: var(--text-3); }
+.dd__btn svg { color: var(--text-2); transition: transform .18s; }
+.dd.is-open .dd__btn { border-color: var(--text); }
+.dd.is-open .dd__btn svg { transform: rotate(180deg); }
+.dd__menu {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px;
+  box-shadow: 0 12px 28px rgba(15, 20, 30, .16); max-height: 262px; overflow-y: auto; scrollbar-width: thin;
+}
+.dd.is-open .dd__menu { display: block; animation: dd-in .14s ease-out; }
+@keyframes dd-in { from { transform: translateY(-4px); } to { transform: none; } }
+.dd__opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+  padding: 0 12px; height: 40px; border-radius: 8px; font-size: 14px; color: var(--text);
+}
+.dd__opt svg { color: var(--lh-red); opacity: 0; }
+.dd__opt:hover, .dd__opt:focus-visible { background: var(--surface-2); outline: 0; }
+.dd__opt.is-selected { background: #fbe9e9; color: var(--lh-red); font-weight: 500; }
+.dd__opt.is-selected svg { opacity: 1; }
+[data-theme="dark"] .dd__menu { box-shadow: 0 12px 28px rgba(0, 0, 0, .5); }
+[data-theme="dark"] .dd__opt.is-selected { background: #3a1f20; color: #ff7a7c; }
+[data-theme="dark"] .dd__opt.is-selected svg { color: #ff7a7c; }
 .textarea { height: auto; padding: 12px 14px; align-items: flex-start; }
 .textarea textarea { min-height: 90px; resize: none; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); cursor: pointer; }
