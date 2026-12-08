@@ -366,6 +366,7 @@ svg { flex: none; }
   cursor: pointer;
 }
 .dev-row__name { font-weight: 600; font-size: 13.5px; line-height: 1.35; }
+.dev-row__room { font-size: 12px; font-weight: 400; color: var(--text-3); margin-top: 2px; }
 .dev-row__status { grid-column: 1 / 3; }
 
 /* ================= Energy hero (black card) ================= */

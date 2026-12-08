@@ -58,7 +58,7 @@ function devCard(d) {
 function devRow(d) {
   return `<div class="dev-row" data-go="control" data-p='${attr({ id: d.id })}'>
     ${devIcon(d)}
-    <div class="dev-row__name">${esc(d.name)}<br>${esc(roomName(d.room))}</div>
+    <div class="dev-row__name">${esc(d.name)}<div class="dev-row__room">${esc(roomName(d.room))}</div></div>
     <span></span>
     <span class="status dev-row__status ${statusCls(d.status)}" style="font-size:12px">${statusLabel(d.status)}</span>
     ${toggleHTML(d, true)}
