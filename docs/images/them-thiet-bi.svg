@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 278" role="img">
+<title>Luồng thêm thiết bị</title>
+<desc>Bấm nút cộng, quét QR hoặc nhập serial, hệ thống kiểm tra, rồi thành công, gửi yêu cầu truy cập hoặc báo lỗi.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#77756E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>
+.g{fill:#F4F2EC;stroke:#B4B2A9}
+.m{fill:#BE2629;stroke:#8E1B1E}
+.l{stroke:#77756E;stroke-width:1.5;fill:none}
+.h{font:500 15px sans-serif;fill:#1F1F1D}
+.s{font:12.5px sans-serif;fill:#5F5E5A}
+.m+.h{fill:#FFFFFF} .m+.h+.s{fill:#FFFFFF}
+</style>
+<rect width="900" height="278" rx="12" fill="#FFFFFF"/>
+<rect class="g" x="24" y="104" width="150" height="64" rx="10"/><text class="h" x="99.0" y="131.0" text-anchor="middle">Bấm nút +</text><text class="s" x="99.0" y="151.0" text-anchor="middle">Chọn cách thêm</text>
+<rect class="g" x="234" y="40" width="160" height="64" rx="10"/><text class="h" x="314.0" y="67.0" text-anchor="middle">Quét mã QR</text><text class="s" x="314.0" y="87.0" text-anchor="middle">Bằng camera</text>
+<rect class="g" x="234" y="168" width="160" height="64" rx="10"/><text class="h" x="314.0" y="195.0" text-anchor="middle">Nhập serial</text><text class="s" x="314.0" y="215.0" text-anchor="middle">Khi không quét được</text>
+<path class="l" d="M174 128 L204 128 L204 72 L232 72" marker-end="url(#arrow)"/>
+<path class="l" d="M174 144 L204 144 L204 200 L232 200" marker-end="url(#arrow)"/>
+<rect class="m" x="454" y="104" width="160" height="64" rx="10"/><text class="h" x="534.0" y="131.0" text-anchor="middle">Kiểm tra thiết bị</text><text class="s" x="534.0" y="151.0" text-anchor="middle">Mã đúng, đã có chủ?</text>
+<path class="l" d="M394 72 L424 72 L424 128 L452 128" marker-end="url(#arrow)"/>
+<path class="l" d="M394 200 L424 200 L424 144 L452 144" marker-end="url(#arrow)"/>
+<rect class="g" x="690" y="14" width="186" height="64" rx="10"/><text class="h" x="783.0" y="41.0" text-anchor="middle">Hợp lệ</text><text class="s" x="783.0" y="61.0" text-anchor="middle">Đặt tên, về Trang chủ</text>
+<rect class="g" x="690" y="104" width="186" height="64" rx="10"/><text class="h" x="783.0" y="131.0" text-anchor="middle">Đã có chủ</text><text class="s" x="783.0" y="151.0" text-anchor="middle">Gửi yêu cầu, chờ duyệt</text>
+<rect class="g" x="690" y="194" width="186" height="64" rx="10"/><text class="h" x="783.0" y="221.0" text-anchor="middle">Mã sai</text><text class="s" x="783.0" y="241.0" text-anchor="middle">Báo lỗi</text>
+<path class="l" d="M614 122 L652 122 L652 46 L688 46" marker-end="url(#arrow)"/>
+<path class="l" d="M614 136 L688 136" marker-end="url(#arrow)"/>
+<path class="l" d="M614 150 L652 150 L652 226 L688 226" marker-end="url(#arrow)"/>
+
+</svg>
